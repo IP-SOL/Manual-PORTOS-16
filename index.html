@@ -27,14 +27,14 @@ table{border-collapse:collapse;margin:.6rem 0 1rem;width:100%}th,td{text-align:l
 <section id="recording"><h2>D. Prepare the PC for uninterrupted recording</h2><ul><li>Use <strong>Windows Pro</strong> and record to the internal SSD. Keep other USB devices idle throughout the recording.</li>
 <li>Disconnect Ethernet and Wi-Fi before recording so network services and background updates cannot interrupt the capture.</li>
 <li>Close non-essential programs. On the offline PC, pause antivirus scans for the recording if permitted by your IT policy. Resume scanning before reconnecting.</li></ul></section><section id="format"><h2>E. Settings and recording file format</h2>
-<table><thead><tr><th scope="col">Parameter</th><th scope="col">A1-R4-U2 (USB 2.0 evaluation unit)</th><th scope="col">A1-R4-U3 (USB 3.0, ANA specification)</th></tr></thead><tbody>
+<table><thead><tr><th scope="col">Parameter</th><th scope="col">A1-R4-U2 (USB 2.0)</th><th scope="col">A1-R4-U3 (USB 3.0)</th></tr></thead><tbody>
 <tr><th scope="row">Simultaneous L1/L5 sampling, per band</th><td>24.576 MS/s complex</td><td>32.736 MS/s complex</td></tr>
 <tr><th scope="row">GPS L1 recorded IF (RF 1575.42 MHz)</th><td>4.604 MHz</td><td>Not specified</td></tr>
 <tr><th scope="row">GPS L1 filter bandwidth</th><td>2.5 MHz</td><td>2.5 or 4.2 MHz</td></tr>
 <tr><th scope="row">GPS L5 recorded IF (RF 1176.45 MHz)</th><td>+6.018 MHz</td><td>Not specified</td></tr>
 <tr><th scope="row">GPS L5 filter bandwidth</th><td>8.7 MHz, centered at +3.300 MHz IF</td><td>23.4 MHz standard, 36 MHz optional</td></tr>
 </tbody></table>
-<p>The A1-R4-U2 evaluation unit (set 16) records 2-bit I and 2-bit Q per band. Its filter bandwidths are nominal 3 dB values.</p>
+<p>The A1-R4-U2 (set 16) records 2-bit I and 2-bit Q per band. Its filter bandwidths are nominal 3 dB values.</p>
 <p>The A1-R4-U2 L5 fifth-order filter has a nominal RF passband of <strong>1169.382 to 1178.082 MHz</strong>. This extends 7.068 MHz below the GPS L5 carrier and 1.632 MHz above it.</p>
 <h3>Reading an ANA24 file</h3><p>The binary file has no header. Read from byte 0 in time order. Each byte holds one complex sample from each band at the same instant. Bit 7 is the most significant bit.</p>
 <table><thead><tr><th scope="col">Bits 7–6</th><th scope="col">Bits 5–4</th><th scope="col">Bits 3–2</th><th scope="col">Bits 1–0</th></tr></thead><tbody><tr><td>L1 I</td><td>L1 Q</td><td>L5 I</td><td>L5 Q</td></tr></tbody></table>
