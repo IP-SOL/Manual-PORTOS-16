@@ -19,7 +19,7 @@ table{border-collapse:collapse;margin:.6rem 0 1rem;width:100%}th,td{text-align:l
 </section><section id="aramis"><h2>C. Verify signals and record with ARAMIS</h2>
 <p>Use the receiver configuration supplied with your PORTOS model for both live reception and processing its recordings.</p>
 <ol><li><strong>Use ARAMIS to verify the setup and signals before recording.</strong> Select real-time operation in ARAMIS and start the receiver. Check the tracking display for GPS L1 C/A and L5 signals. Once you have verified the setup, you can start recording with confidence.</li>
-<li><strong>Use ARAMIS to check the recorded signal.</strong> Select post-processing in ARAMIS, open the recorded <code>_ANA24.bin</code> file and start processing. Check that ARAMIS continuously tracks GPS L1 C/A and L5 without loss of lock. Even one missing bit that shifts the alignment of subsequent samples can interrupt tracking.</li></ol>
+<li><strong>Process the PORTOS recording with ARAMIS.</strong> Select post-processing in ARAMIS, open the recorded <code>_ANA24.bin</code> file and start processing. In the example below, ARAMIS tracks GPS L1 C/A and L5 continuously without loss of lock, demonstrating the quality of the PORTOS recording.</li></ol>
 <p>For a split recording, select <code>_000.bin</code> as the first DIF file, enable <strong>Multiple files</strong>, and select the matching <code>.lst</code> file. Streamer creates this list alongside the recording after closing the files. It contains the full paths of the remaining parts in order.</p>
 <h3>Example of a signal recording</h3>
 <p>The signal was recorded with Streamer and then processed with ARAMIS. During the recording, a u-blox receiver connected to the same antenna through a splitter provided a live comparison.</p>
