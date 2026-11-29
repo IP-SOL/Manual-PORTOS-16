@@ -13,25 +13,25 @@ table{border-collapse:collapse;margin:.6rem 0 1rem;width:100%}th,td{text-align:l
 <section id="streamer"><h2>B. Record with Streamer</h2><ol><li>Open Streamer. Set <strong>Duration (min)</strong> to the recording time you want. Allow about <strong>88.5 GB per hour</strong> on the recording SSD.</li>
 <li>Check the output path beside <strong>X</strong>. To choose your own name, click <strong>X</strong> first to fill in the default, then edit the filename in the field. Use a fresh name for each recording.</li>
 <li>Click <strong>Record</strong>. Streamer stops after the selected duration.</li></ol>
-<figure><img src="figures/Streamer.jpg" alt="Streamer recording panel showing Duration, the X button beside the output filename, and Record."><figcaption>Streamer recording panel for the ANA evaluation unit.</figcaption></figure>
+<figure><img src="figures/Streamer.jpg" alt="Streamer recording panel showing Duration, the X button beside the output filename, and Record."><figcaption>Streamer recording panel for the A1-R4-U2.</figcaption></figure>
 <p>The filename in the screenshot, <code>D:/IRX/11-27-20261357_ANA24.bin</code>, identifies a recording named on 27 November 2026 at 13:57 local PC time. The pattern is <code>MM-DD-YYYYHHMM_ANA24.bin</code>. With <strong>Multiple files</strong> selected, Streamer numbers the parts <code>_000.bin</code>, <code>_001.bin</code> and so on.</p>
-</section><section id="aramis"><h2>C. Verify signals or record with ARAMIS</h2><p>Use the supplied PORTOS ANA receiver configuration (<code>Receiver_configuration: 16</code>) for live reception and for recordings made with this unit.</p>
+</section><section id="aramis"><h2>C. Verify signals or record with ARAMIS</h2><p>Use the supplied A1-R4-U2 receiver configuration (<code>Receiver_configuration: 16</code>) for live reception and for recordings made with this unit.</p>
 <ol><li><strong>Verify live satellites.</strong> Close Streamer. Select real-time operation in ARAMIS and start the receiver. Check the tracking display for GPS L1 C/A and L5 signals.</li>
 <li><strong>Process a Streamer recording.</strong> Select post-processing in ARAMIS, open the recorded <code>_ANA24.bin</code> file and start processing. For a split recording, select <code>_000.bin</code> as the first DIF file, enable <strong>Multiple files</strong>, and select the matching <code>.lst</code> file. Streamer creates this list alongside the recording after closing the files. It contains the full paths of the remaining parts in order. If you move the files, update those paths. Check tracking on both bands as for live reception.</li>
 <li><strong>Record from ARAMIS.</strong> Select real-time operation. In <code>C:\IRX\irx_receiver_cfg.txt</code>, set <code>Min_to_record</code> on line 31 to the required duration in minutes. For example, <code>Min_to_record: 8</code> records eight minutes. Save the file, click <strong>Config</strong>, then click <strong>Record</strong> on the ARAMIS top panel.</li></ol>
 <h3>Example of live reception</h3><p>The antenna extended outside the laboratory window, with about half the sky obstructed. A splitter fed the same antenna signal to PORTOS and a u-blox receiver. The u-blox display shows the received signal levels for comparison.</p>
 <figure><img src="figures/ARAMIS.jpg" alt="ARAMIS tracking display during the laboratory window test."><figcaption>ARAMIS tracking display during the laboratory window test.</figcaption></figure>
 <figure><img src="figures/Ublox.jpg" alt="Signal levels reported by the u-blox receiver on the other splitter output."><figcaption>Signal levels reported by the u-blox receiver on the other splitter output.</figcaption></figure>
-<p>The standard version of ARAMIS displays satellites above its signal threshold. A custom version can be provided if required. Streamer records the full L1 and L5 sample stream from PORTOS. The ARAMIS threshold has no effect on which samples Streamer records.</p>
+<p>The standard version of ARAMIS displays satellites above its signal threshold. Contact IP-Solutions for a custom receiver threshold. Streamer records the full L1 and L5 sample stream from PORTOS. The ARAMIS threshold has no effect on which samples Streamer records.</p>
 <p>For advanced operation, see <cite>Receiver configuration</cite> and <cite>Record RF signals</cite> in the <cite>ARAMIS User Manual</cite>.</p></section>
 <section id="recording"><h2>D. Prepare the PC for uninterrupted recording</h2><ul><li>Use <strong>Windows Pro</strong> and record to the internal SSD. Keep other USB devices idle throughout the recording.</li>
 <li>Disconnect Ethernet and Wi-Fi before recording so network services and background updates cannot interrupt the capture.</li>
 <li>Close non-essential programs. On the offline PC, pause antivirus scans for the recording if permitted by your IT policy. Resume scanning before reconnecting.</li></ul></section><section id="format"><h2>E. Settings and recording file format</h2>
 <table><thead><tr><th scope="col">Parameter</th><th scope="col">A1-R4-U2 (USB 2.0)</th><th scope="col">A1-R4-U3 (USB 3.0)</th></tr></thead><tbody>
 <tr><th scope="row">Simultaneous L1/L5 sampling, per band</th><td>24.576 MS/s complex</td><td>32.736 MS/s complex</td></tr>
-<tr><th scope="row">GPS L1 recorded IF (RF 1575.42 MHz)</th><td>4.604 MHz</td><td>Not specified</td></tr>
+<tr><th scope="row">GPS L1 recorded IF (RF 1575.42 MHz)</th><td>4.604 MHz</td><td>0 MHz (complex baseband, ARAMIS profile)</td></tr>
 <tr><th scope="row">GPS L1 filter bandwidth</th><td>2.5 MHz</td><td>2.5 or 4.2 MHz</td></tr>
-<tr><th scope="row">GPS L5 recorded IF (RF 1176.45 MHz)</th><td>+6.018 MHz</td><td>Not specified</td></tr>
+<tr><th scope="row">GPS L5 recorded IF (RF 1176.45 MHz)</th><td>+6.018 MHz</td><td>0 MHz (complex baseband, ARAMIS profile)</td></tr>
 <tr><th scope="row">GPS L5 filter bandwidth</th><td>8.7 MHz, centered at +3.300 MHz IF</td><td>23.4 MHz standard, 36 MHz optional</td></tr>
 </tbody></table>
 <p>The A1-R4-U2 (set 16) records 2-bit I and 2-bit Q per band. Its filter bandwidths are nominal 3 dB values.</p>
